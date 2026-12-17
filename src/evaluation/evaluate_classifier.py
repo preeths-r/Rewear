@@ -1,5 +1,6 @@
 from pathlib import Path
 import time
+from src.config import GARMENT_CATEGORIES
 
 import pandas as pd
 from sklearn.metrics import accuracy_score, f1_score
@@ -15,7 +16,7 @@ OUTPUT_DIR = PROJECT_ROOT / "data/processed"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def evaluate():
+def evaluate(strategy="baseline"):
 
     # Load ground-truth labels
     labels = pd.read_csv(
@@ -38,6 +39,23 @@ def evaluate():
         raise ValueError(
             f"Missing required columns: {missing_columns}"
         )
+
+    # Standardize category values
+    labels["category"] = (
+        labels["category"].str.strip().str.lower()
+    )
+
+    # Identify labels missing from the taxonomy
+    unknown_categories = (
+        set(labels["category"]) - set(GARMENT_CATEGORIES)
+    )
+
+    if unknown_categories:
+        print("\nWARNING: Categories missing from taxonomy:")
+
+        for category in sorted(unknown_categories):
+            print(f" - {category}")
+
     # Load CLIP once
     classifier = GarmentClassifier()
 
@@ -53,7 +71,8 @@ def evaluate():
 
         predictions = classifier.classify(
             image_path,
-            top_k=3
+            top_k=3,
+            strategy=strategy
         )
 
         elapsed = time.perf_counter() - start_time
@@ -106,7 +125,7 @@ def evaluate():
     top_3_accuracy = df["top_3_correct"].mean()
 
     # Display evaluation summary
-    print("\nREWEAR | BASELINE EVALUATION")
+    print(f"\nREWEAR | {strategy.upper()} EVALUATION")
     print("-" * 40)
 
     print(f"Images tested: {len(df)}")
@@ -120,7 +139,7 @@ def evaluate():
     )
 
     # Save results
-    output_path = OUTPUT_DIR / "baseline_results.csv"
+    output_path = OUTPUT_DIR / f"{strategy}_results.csv"
 
     df.to_csv(output_path, index=False)
 
@@ -128,4 +147,18 @@ def evaluate():
 
 
 if __name__ == "__main__":
-    evaluate()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--strategy",
+        choices=["baseline", "descriptive", "ensemble"],
+        default="baseline"
+    )
+
+    args = parser.parse_args()
+
+    evaluate(strategy=args.strategy)
+
+ 
