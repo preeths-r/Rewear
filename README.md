@@ -1,40 +1,42 @@
 # Rewear
 
-**Wear more. Buy smarter.**
+_Discover your style. Rediscover your closet._
 
-Rewear is an AI-powered wardrobe intelligence platform designed to help users maximize their existing wardrobe, discover compatible outfit combinations, and make more informed purchasing decisions.
+Rewear is a multimodal AI-powered personal fashion intelligence platform that helps users understand their aesthetic, discover relevant fashion brands, maximize their existing wardrobe, and make intentional purchasing decisions.
 
-## Problem Statement
+## The Problem
 
-Consumers often purchase clothing without considering how it complements their existing wardrobe, contributing to unnecessary spending, underutilized garments, and fashion waste.
+Traditional digital wardrobes focus primarily on clothing organization. However, many consumers struggle to understand their personal style, discover where to shop for their aesthetic, and make purchases that complement what they already own.
 
 ## Proposed Solution
 
-Rewear combines computer vision, machine learning, and personalized recommendation algorithms to understand individual wardrobes and provide actionable styling and purchasing insights.
+Rewear combines computer vision, representation learning, recommendation systems, and conversational AI to create a personalized fashion intelligence ecosystem.
 
 ## Planned Features
 
-- Automated garment recognition and categorization
-- Visual similarity search and redundancy detection
-- AI-powered outfit compatibility prediction
-- Personalized outfit recommendations
-- Purchase compatibility analysis
-- Wardrobe utilization insights
+- **Intelligent Wardrobe:** Automated garment recognition and attribute extraction.
+- **Style DNA:** Personalized aesthetic discovery and preference modeling.
+- **Style Compass:** Aesthetic-based brand and clothing discovery.
+- **Outfit Studio:** Learned garment compatibility and outfit recommendations.
+- **Style Translator:** Recreate visual inspiration using existing wardrobe items.
+- **Wardrobe Gap Intelligence:** Identify purchases that maximize wardrobe versatility.
+- **Cher:** A wardrobe-aware conversational AI stylist with access to Rewear's recommendation tools.
 
-## Research Objective
+## Technical Objectives
 
-Investigate whether multimodal garment embeddings and learned compatibility models can improve outfit recommendations compared with traditional similarity-based and rule-based approaches.
+- Develop a multimodal garment representation pipeline.
+- Train and evaluate custom fashion compatibility models.
+- Implement semantic retrieval and personalized recommendation algorithms.
+- Explore graph-based wardrobe representation.
+- Develop a tool-enabled conversational AI assistant.
+- Deploy a reproducible, end-to-end AI application.
 
 ## Planned Technology Stack
 
-- AI/ML: Python, PyTorch, CLIP, Scikit-learn
-- Backend: FastAPI
-- Database: PostgreSQL, pgvector
-- Frontend: React, TypeScript
-- Deployment: Docker
+Python, PyTorch, Hugging Face Transformers, CLIP, Scikit-learn, FastAPI, PostgreSQL, pgvector, React, TypeScript, Docker.
 
 ## Development Status
 
-Currently in development.
+Phase 1 — Intelligent Wardrobe
 
-Phase 1: Garment classification and computer vision experimentation.
+Currently developing the foundational computer vision and garment understanding pipeline.
